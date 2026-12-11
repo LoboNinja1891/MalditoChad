@@ -28,7 +28,7 @@ client.on('messageCreate', async msg => {
   const id = msg.author.id;
   const args = msg.content.trim().split(/ +/);
   const cmd = args[0].toLowerCase();
-  if(cmd === 'n!start'){
+  if(cmd === 'm!start'){
     if(db[id]) return msg.reply("Ya tenés tu hechicero, usá `n!perfil`");
     const t = TECNICAS[Math.floor(Math.random()*TECNICAS.length)];
     db[id] = { nombre: msg.author.username, nivel:1, exp:0, yen:100, energia:100, tecnica: t.nombre, poder: t.poder, victorias:0, derrotas:0 };
@@ -36,12 +36,12 @@ client.on('messageCreate', async msg => {
     return msg.reply(`🔥 ¡Bienvenido al mundo de Jujutsu Kaisen!\nTu técnica es: **${t.nombre}**\nGrado: 4to Grado\nUsá \`n!perfil\` para ver tu ficha.`);
   }
   if(!db[id]) return;
-  if(cmd === 'n!perfil'){
+  if(cmd === 'm!perfil'){
     const j = db[id];
     const embed = new EmbedBuilder().setTitle(`Perfil de ${j.nombre}`).setDescription(`**Grado:** ${getGrado(j.nivel)}\n**Nivel:** ${j.nivel}\n**EXP:** ${j.exp}/100\n**Yen:** ${j.yen}\n**Energía Maldita:** ${j.energia}\n**Técnica:** ${j.tecnica}\n**Poder:** ${j.poder}\n**Victorias:** ${j.victorias} | **Derrotas:** ${j.derrotas}`).setColor(0x8B0000);
     return msg.reply({ embeds: [embed] });
   }
-  if(cmd === 'n!mision'){
+  if(cmd === 'm!mision'){
     const j = db[id];
     const expGan = Math.floor(Math.random()*40)+20;
     const yenGan = Math.floor(Math.random()*100)+50;
@@ -51,7 +51,7 @@ client.on('messageCreate', async msg => {
     save();
     return msg.reply(`Exorcizaste una maldición Grado 4!\n+${expGan} EXP\n+${yenGan} Yen${subio}`);
   }
-  if(cmd === 'n!pelear'){
+  if(cmd === 'm!pelear'){
     const rival = msg.mentions.users.first();
     if(!rival) return msg.reply("Usá `n!pelear @alguien`");
     if(!db[rival.id]) return msg.reply("Ese usuario todavía no tiene personaje. Que use `n!start`");
@@ -61,10 +61,10 @@ client.on('messageCreate', async msg => {
     if(miPoder > suPoder){ yo.victorias++; yo.yen+=100; yo.exp+=30; el.derrotas++; save(); return msg.reply(`¡GANASTE! ${yo.nombre} (${miPoder}) venció a ${el.nombre} (${suPoder})\n+100 Yen | +30 EXP`); }
     else { el.victorias++; el.yen+=100; el.exp+=30; yo.derrotas++; save(); return msg.reply(`PERDISTE ${el.nombre} (${suPoder}) te venció (${miPoder})\n${el.nombre} ganó +100 Yen`); }
   }
-  if(cmd === 'n!tienda'){
+  if(cmd === 'm!tienda'){
     return msg.reply(`TIENDA MALDITA\n1. Espada Maldita - 200 Yen - \`n!comprar espada\`\n2. Talismán de Energía - 150 Yen - \`n!comprar talisman\`\nTenés: ${db[id].yen} Yen`);
   }
-  if(cmd === 'n!comprar'){
+  if(cmd === 'm!comprar'){
     const j = db[id];
     const item = args[1];
     if(item === 'espada' && j.yen >= 200){ j.yen-=200; j.poder+=5; save(); return msg.reply(`Compraste Espada Maldita! Poder +5. Te quedan ${j.yen} Yen`); }
