@@ -1,15 +1,14 @@
 const { Client, GatewayIntentBits, EmbedBuilder } = require('discord.js');
-const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
-const { MongoClient } = require('【entity-mongodb¦canonical_name=mongodb】');
-const app = 【entity-express¦canonical_name=express】();
+const express = require('express');
+const { MongoClient } = require('mongodb');
+const app = express();
 app.get('/', (req, res) => res.send('Malditochad online'));
 app.listen(process.env.PORT || 3000);
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
 const OWNER_ID = '430049928530624512';
 const COLOR = 0x5865F2;
 const SEP = '━━━ ✦ ━━━';
-let db = {};
-let coleccion = null;
+let db = {}; let coleccion = null;
 async function conectarMongo() {
   const mongo = new MongoClient(process.env.MONGO_URI);
   await mongo.connect();
@@ -68,8 +67,7 @@ client.on('messageCreate', async msg => {
   if (cmd === 'm!elegir') {
     if (db[id]) return msg.reply({ embeds:[embed('⚠️ YA TENÉS CLASE', `${SEP}\nUsá \`m!perfil\``)] });
     if (!pendientes[id]) return msg.reply({ embeds:[embed('⚠️ PRIMERO EMPEZÁ', `${SEP}\nUsá \`m!start\` para que te toquen 3 clases.`)] });
-    const n = parseInt(args[1]);
-    const c = pendientes[id][n - 1];
+    const c = pendientes[id][parseInt(args[1]) - 1];
     if (!c) return msg.reply({ embeds:[embed('⚠️ ELEGÍ 1, 2 O 3', `${SEP}\nEjemplo: \`m!elegir 1\``)] });
     db[id] = { _id:id, nombre:msg.author.username, nivel:1, exp:0, oro:100, clase:c.nombre, claseId:c.id, poder:c.poder, vida:c.vida, victorias:0, derrotas:0, portales:0, inventario:[] };
     delete pendientes[id];
